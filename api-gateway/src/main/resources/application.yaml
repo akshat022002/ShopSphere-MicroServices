@@ -16,15 +16,62 @@ spring:
       server:
         webflux:
           routes:
+
+            - id: review-service
+              uri: lb://review-service
+              predicates:
+                - Path=/api/reviews/**,/api/products/*/reviews
+
             - id: catalog-service
               uri: lb://catalog-service
               predicates:
-                - Path=/api/products/**
+                - Path=/api/products/**,/api/categories/**
 
             - id: inventory-service
               uri: lb://inventory-service
               predicates:
                 - Path=/api/inventory/**
+
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+
+            - id: coupon-service
+              uri: lb://coupon-service
+              predicates:
+                - Path=/api/coupons/**
+
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/api/orders/**
+
+            - id: cart-service
+              uri: lb://cart-service
+              predicates:
+                - Path=/api/cart/**
+
+            - id: dashboard-service
+              uri: lb://dashboard-service
+              predicates:
+                - Path=/api/dashboard/**
+
+            - id: wishlist-service
+              uri: lb://wishlist-service
+              predicates:
+                - Path=/api/wishlist/**
+
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/payments/**
+
+            - id: ai-service
+              uri: lb://ai-service
+              predicates:
+                - Path=/api/ai/**
+
 
 eureka:
   client:

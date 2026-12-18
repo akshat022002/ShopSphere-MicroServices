@@ -51,7 +51,7 @@ public class JwtService {
 
     public boolean isTokenValid(String token) {
         try {
-            return "ACCESS".equals(extractClaim(token, c -> c.get("type", String.class)));
+            return "access".equals(extractClaim(token, c -> c.get("type", String.class)));
         } catch (Exception e) {
             return false;
         }

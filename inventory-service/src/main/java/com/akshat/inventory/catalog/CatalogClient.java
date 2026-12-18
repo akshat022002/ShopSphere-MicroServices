@@ -1,12 +1,10 @@
 package com.akshat.inventory.catalog;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 @Component
-
 public class CatalogClient {
 
     private final RestClient restClient;

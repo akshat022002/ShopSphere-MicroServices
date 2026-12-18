@@ -125,6 +125,8 @@ public class AuthServiceImpl implements AuthService{
             String accessToken = jwtService.generateAccessToken(userDetailsImpl);
             String newRefreshToken = jwtService.generateRefreshToken(userDetailsImpl);
 
+            tokenBlacklistService.blacklistToken(refreshToken);
+
             return new AuthResponse(accessToken,newRefreshToken);
 
         } catch (JwtException | IllegalArgumentException e){

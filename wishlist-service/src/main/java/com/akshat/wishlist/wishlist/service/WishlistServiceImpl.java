@@ -8,7 +8,6 @@ import com.akshat.wishlist.wishlist.dto.WishlistItemResponse;
 import com.akshat.wishlist.wishlist.dto.WishlistResponse;
 import com.akshat.wishlist.wishlist.entity.Wishlist;
 import com.akshat.wishlist.wishlist.entity.WishlistItem;
-import com.akshat.wishlist.wishlist.mapper.WishlistItemMapper;
 import com.akshat.wishlist.wishlist.repository.WishlistItemRepository;
 import com.akshat.wishlist.wishlist.repository.WishlistRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +24,6 @@ public class WishlistServiceImpl implements WishlistService{
     private final WishlistRepository wishlistRepository;
     private final WishlistItemRepository wishlistItemRepository;
     private final CatalogClient catalogClient;
-    private final WishlistItemMapper wishlistItemMapper;
 
     @Transactional(readOnly = true)
     @Override
@@ -106,13 +104,12 @@ public class WishlistServiceImpl implements WishlistService{
                             CatalogProduct product = catalogClient.
                                     getProduct(item.getProductId(),token);
 
-                            WishlistItemResponse response = wishlistItemMapper.toResponse(item);
-
                             return new WishlistItemResponse(
-                                    response.id(),
-                                    response.productId(),
+                                    item.getId(),
+                                    item.getProductId(),
                                     product.name(),
-                                    product.price());
+                                    product.price()
+                            );
                         }
                 )
                 .toList();
